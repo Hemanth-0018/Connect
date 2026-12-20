@@ -1,10 +1,39 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import React from "react";
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+import ReactDOM from "react-dom/client";
+
+import { Provider } from "react-redux";
+
+import { GoogleOAuthProvider } from "@react-oauth/google";
+
+import { store } from "./store/store";
+
+import App from "./App";
+
+import "./index.css";
+
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+
+if (!googleClientId) {
+    throw new Error("Google Client ID is missing");
+}
+
+ReactDOM.createRoot(
+    document.getElementById("root")!
+).render(
+
+    <React.StrictMode>
+
+        <Provider store={store}>
+
+            <GoogleOAuthProvider clientId={googleClientId}>
+
+                <App />
+
+            </GoogleOAuthProvider>
+
+        </Provider>
+
+    </React.StrictMode>
+
+);
